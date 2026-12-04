@@ -17,7 +17,7 @@
  *   PRODUCTS    every sellable item: { sec, name, price, lines: [[componentKey, qty, why?], ...] }.
  *   calc()      price -> per-part cost, labor/merch totals, gross profit, margin, cost of sale, status.
  *
- * Prices: neurohome-app lib/pricing (catalogue and registries), read 2026-11-17.
+ * Prices: neurohome-app lib/pricing (catalogue and registries), read 2026-12-04.
  * Costs:  neurohome-journey Plans v5.0 (2026-08-20); neurohome-app CLAUDE.md notes for the green panel, green handheld, coach.
  */
 (function (root, factory) {
@@ -29,7 +29,7 @@
 
   const META = {
     asOf: '2026-11-17',
-    prices: 'neurohome-app lib/pricing (catalogue.ts and registry/*), read 2026-11-17',
+    prices: 'neurohome-app lib/pricing (catalogue.ts and registry/*), read 2026-12-04',
     costs: 'neurohome-journey sources/plans.html v5.0 (2026-08-20); neurohome-app CLAUDE.md (green panel $318, green handheld $247, coach $40/hr)',
   };
 
@@ -86,7 +86,7 @@
     { id: 'v1c', label: 'Clinical (v1, honoured on old offers)', chip: 'Programs v1', floor: 60, floorWhy: 'Same 60% floor' },
     { id: 'v1g', label: 'Guided (v1)', chip: 'Programs v1', floor: 60, floorWhy: 'Same 60% floor' },
     { id: 'v1w', label: 'Wellness (v1)', chip: 'Programs v1', floor: 70, floorWhy: 'Same 70% floor' },
-    { id: 'pre', label: 'Pre-Intensive and Eva', chip: 'Pre-Intensive & Eva' },
+    { id: 'pre', label: 'Pre-Intensive, Eva and Functional Medicine', chip: 'Pre-Intensive & Eva' },
     { id: 'cc', label: 'Continuing Care, per quarter', chip: 'Continuing Care' },
     { id: 'time', label: 'Care-team time', chip: 'Time & physician' },
     { id: 'phys', label: 'Physician review', chip: 'Time & physician' },
@@ -96,12 +96,13 @@
   ];
 
   /* ---------- Products ---------- */
-  const KIT_THERAPIST = [['panel', 1], ['gHand', 1], ['rHand', 1], ['glasses', 2], ['oils', 1], ['vib', 1], ['saebo', 1], ['pads', 1]];
-  const KIT_SIX = [['panel', 1], ['gHand', 1], ['rHand', 1], ['glasses', 2], ['oils', 1], ['vib', 1]];
+  const KIT_THERAPIST = [['panel', 1], ['gHand', 1], ['glasses', 2], ['oils', 1], ['vib', 1], ['saebo', 1], ['pads', 1]];
+  // The red handheld left every kit on 2026-11-25 (Matt, COORD); the green handheld is used in red mode on red days.
+  const KIT_WELLNESS = [['panel', 1], ['gHand', 1], ['glasses', 2], ['oils', 1], ['vib', 1]];
   const CORE_FOUR_2MO = [['intrakid', 2], ['gutFeel', 2], ['bena', 2], ['adrena', 2]];
   const WEEK0_TWO = ['coach', 2, 'Week 0: two 60-min setup calls'];
 
-  const OTHER_SUPPLEMENTS = [['Gut Feeling Travel Sachets', '185.00'], ['Gut Feeling Capsules', '185.00'], ['benaGene Capsules', '49.00'], ['AdrenaStim-SE KR-73', '46.98'], ['Advanced TUDCA', '89.95'], ['Argentyn 23 Sinus Relief Spray', '22.99'], ['B12 Max K-56', '27.98'], ['Calcium D-Glucarate', '85.99'], ['CT-Zyme', '56.95'], ['BC-ATP', '76.95'], ['Biotoxin Binder', '76.95'], ['Bowel Mover', '51.95'], ['Carboxy', '89.95'], ['CT-Minerals', '56.95'], ['HM-ET Binder', '87.95'], ['KL-Support', '61.95'], ['Lymphactiv', '51.95'], ['Para 1', '46.95'], ['Para 2', '53.95'], ['Para 3', '53.95'], ['Para 4', '62.95'], ['Dopaflo K-49', '35.98'], ['Dopatone Active K-41', '47.98'], ['Gabatone Active K-39', '45.98'], ['HistDAO', '61.99'], ['MegaSporeBiotic', '66.25'], ['Quicksilver Melatonin', '45.00'], ['NeurO2 K-45', '49.98'], ['NeuroFlam-NT K-77', '64.98'], ['Organic Spore Powder', '125.25'], ['OptiMag Neuro', '78.99'], ['Oxicell-SE KR-70', '49.98'], ['Serotone Active K-38', '67.98'], ['Tributyrin 350 Active K-132', '56.98'], ['Tro Just Blue', '27.00'], ['Tro+', '34.00'], ['ViraDChem Binder', '67.95'], ['Monolaurin-Avail', '47.75'], ['AC-Glutathione K-88', '62.98'], ['Liqua-D K-87', '21.98'], ['Brain-E DHA Liquid K-53', '59.98'], ['Creatine Monohydrate 450 g', '32.75'], ['Phyto Brain-E K-54', '89.98'], ['All Thiamine', '16.99'], ['S-Acetyl Glutathione', '74.99'], ['Carnitine Synergy', '78.75'], ['Folinic Acid Lozenges', '20.00'], ['Resvero-SE Active K-125', '75.98'], ['Repairvite-SE K-98', '51.98'], ['Silvercillin 16 oz', '72.00'], ['MitoActive', '89.95'], ['Myc-P', '79.99'], ['Elim-a-cand', '79.99'], ['Crypto-Plus', '79.99'], ['Nitric Balance K-62', '51.98'], ['Core Nutrients', '89.95']];
+  const OTHER_SUPPLEMENTS = [['Gut Feeling Travel Sachets', '185.00'], ['Gut Feeling Capsules', '185.00'], ['benaGene Capsules', '49.00'], ['AdrenaStim-SE KR-73', '46.98'], ['Advanced TUDCA', '89.95'], ['Argentyn 23 Sinus Relief Spray', '22.99'], ['B12 Max K-56', '27.98'], ['Calcium D-Glucarate', '85.99'], ['CT-Zyme', '56.95'], ['BC-ATP', '76.95'], ['Biotoxin Binder', '76.95'], ['Bowel Mover', '51.95'], ['Carboxy', '89.95'], ['CT-Minerals', '56.95'], ['HM-ET Binder', '87.95'], ['KL-Support', '61.95'], ['Lymphactiv', '51.95'], ['Para 1', '46.95'], ['Para 2', '53.95'], ['Para 3', '53.95'], ['Para 4', '62.95'], ['Dopaflo K-49', '35.98'], ['Dopatone Active K-41', '47.98'], ['Gabatone Active K-39', '45.98'], ['HistDAO', '61.99'], ['MegaSporeBiotic', '66.25'], ['Quicksilver Melatonin', '45.00'], ['NeurO2 K-45', '49.98'], ['NeuroFlam-NT K-77', '64.98'], ['Organic Spore Powder', '125.25'], ['OptiMag Neuro', '78.99'], ['Oxicell-SE KR-70', '49.98'], ['Serotone Active K-38', '67.98'], ['Tributyrin 350 Active K-132', '56.98'], ['Tro Just Blue', '27.00'], ['Tro+', '34.00'], ['ViraDChem Binder', '67.95'], ['Monolaurin-Avail', '47.75'], ['AC-Glutathione K-88', '62.98'], ['Liqua-D K-87', '21.98'], ['Brain-E DHA Liquid K-53', '59.98'], ['Creatine Monohydrate 450 g', '32.75'], ['Phyto Brain-E K-54', '89.98'], ['All Thiamine', '16.99'], ['S-Acetyl Glutathione', '74.99'], ['Carnitine Synergy', '78.75'], ['Folinic Acid Lozenges', '20.00'], ['Resvero-SE Active K-125', '75.98'], ['Repairvite-SE K-98', '51.98'], ['Silvercillin 16 oz', '72.00'], ['MitoActive', '89.95'], ['Myc-P', '79.99'], ['Elim-a-cand', '79.99'], ['Crypto-Plus', '79.99'], ['Nitric Balance K-62', '51.98'], ['Core Nutrients', '89.95'], ['KPV (peptide)', '150.00'], ['BPC-157 (peptide)', '150.00'], ['TB4-Frag Max (peptide)', '185.00'], ['CogniPep (peptide)', '150.00'], ['Epitalon Pinealon (peptide)', '150.00'], ['Thymogen Alpha-1 (peptide)', '150.00'], ['VIP Spray 5 mg (peptide)', '101.99'], ['Adamax Peptide Spray (peptide)', '197.99']];
 
   function buildProducts() {
     const P = [];
@@ -123,7 +124,7 @@
     const WQ = { 1: { 45: 4400, 60: 4850, 90: 5750 }, 2: { 45: 5750, 60: 6600, 90: 8400 }, 3: { 45: 7050, 60: 8400, 90: 11050 } };
     const WM = { 1: { 45: 460, 60: 600, 90: 900 }, 2: { 45: 920, 60: 1200, 90: 1800 }, 3: { 45: 1380, 60: 1800, 90: 2700 } };
     for (const s of [1, 2, 3]) for (const m of [45, 60, 90])
-      add('v2w', `${s}× a week, ${m} min`, WQ[s][m], [['coach', 12 * s * m / 60, `12 wk × ${s} × ${m} min`], WEEK0_TWO, ...KIT_SIX, ['hub', 3, 'Hub, the quarter']], { sub: 'Six-item kit included' });
+      add('v2w', `${s}× a week, ${m} min`, WQ[s][m], [['coach', 12 * s * m / 60, `12 wk × ${s} × ${m} min`], WEEK0_TWO, ...KIT_WELLNESS, ['hub', 3, 'Hub, the quarter']], { sub: 'Five-item kit included' });
     for (const s of [1, 2, 3]) for (const m of [45, 60, 90])
       add('v2wm', `${s}× a week, ${m} min`, WM[s][m], [['coach', 4 * s * m / 60, `4 wk × ${s} × ${m} min`], ['hub', 1]], { sub: 'Coaching only; invoiced by hand' });
     add('v2a', 'Dr. Jared bundle', 2000, [['md', 1, 'One Dr. Jared hour'], ['suppCr', 1500, '$750 a month × 2 months, spent at retail']],
@@ -137,15 +138,26 @@
     for (const [c, price] of [[16, 8000], [24, 8550], [32, 9050]])
       add('v1g', `PT 1 + coordinator ${c / 8}× a week`, price, [['pt', 6, '8 × 45 min'], ['coord', c * 0.75, `${c} × 45 min`], ['md', 0.5, '30-min written assessment'], WEEK0_TWO, ...KIT_THERAPIST, ['gut', 1], ...CORE_FOUR_2MO, ['hub', 2]], { sub: `8 PT + ${c} coordinator sessions` });
     for (const [n, price] of [[8, 3900], [16, 4650], [20, 5000], [24, 5350]])
-      add('v1w', `${n} coach sessions`, price, [['coach', n * 0.75, `${n} × 45 min`], WEEK0_TWO, ...KIT_SIX, ['hub', 2]]);
+      add('v1w', `${n} coach sessions`, price, [['coach', n * 0.75, `${n} × 45 min`], WEEK0_TWO, ...KIT_WELLNESS, ['hub', 2]]);
 
     add('pre', 'Pre-Intensive', 5400, [['coach', 1, 'Week 0 onboarding call'], ['coach', 4, '8 × 30-min check-ins'], ['md', 1, 'Physician hour'], ['gut', 1], ['oat', 1], ['tox', 1], ['neural', 1], ...CORE_FOUR_2MO, ['panel', 1], ['hub', 2]],
       { sub: 'All four labs, physician hour, core four, green panel', note: 'Labs, the physician hour and supplements are about 85% of the cost and are each priced near cost elsewhere. The package price has not moved since the labs were added.' });
+    add('pre', 'Functional Medicine', 2000, [['gut', 1], ['md', 0.5, 'Dr. Jared written report, 30 minutes'], ['suppCr', 1000, '$1,000 supplement credit, spent at retail']],
+      { sub: 'Gut Zoomer, Dr. Jared written report, $1,000 credit', note: 'New 2026-12-02 and behind the FM_TIER_ENABLED switch. Approved below the margin floor by ruling. Assumes the whole credit is spent; credit that expires unspent (90 days after the 60-day plan) raises the margin.' });
     add('pre', 'Eva', 1200, [['evaSup', 1], ['hub', 12, 'Hub access, assumed 12 months']], { sub: 'Hub access, no sessions', note: 'Support line and Hub costs are not recorded anywhere; enter them in the library.' });
 
-    for (const mins of [60, 90]) for (const k of ['24-3', '24-1', '18-3', '18-1', '12-3', '12-1', '6-3', '6-1', '3-3', '3-1']) {
+    const CC_KEYS = ['36-3', '36-1', '24-3', '24-1', '18-3', '18-1', '12-3', '12-1', '6-3', '6-1', '3-3', '3-1'];
+    for (const mins of [60, 90, 120]) for (const k of CC_KEYS) {
       const [s, a] = k.split('-').map(Number), f = mins / 60;
       add('cc', `${s} sessions + ${a} PT assessment${a > 1 ? 's' : ''}, ${mins} min`, s * 100 * f + a * 240 * f, [['coord', s * f, `${s} × ${mins}-min coordinator sessions`], ['pt', a * f, `${a} × ${mins}-min PT assessments`]]);
+    }
+    // First quarter with Dr. Kyle: one PT assessment becomes Dr. Kyle's $500 assessment (catalogue CONTINUING_CARE_KYLE_*).
+    for (const mins of [60, 90, 120]) for (const k of CC_KEYS) {
+      const [s, a] = k.split('-').map(Number), f = mins / 60;
+      const lines = [['coord', s * f, `${s} × ${mins}-min coordinator sessions`], ['kyle', 1, 'Dr. Kyle assessment, assumed 60 minutes']];
+      if (a > 1) lines.push(['pt', (a - 1) * f, `${a - 1} × ${mins}-min PT assessments`]);
+      add('cc', `${s} sessions + Dr. Kyle assessment${a > 1 ? ` + ${a - 1} PT` : ''}, ${mins} min, first quarter`, s * 100 * f + (a - 1) * 240 * f + 500, lines,
+        { note: 'First quarter with Dr. Kyle. His assessment length is not recorded; 60 minutes is assumed.' });
     }
 
     add('time', 'PT time, 30 minutes', 120, [['pt', 0.5]]);
@@ -162,7 +174,7 @@
 
     add('kit', 'Green Light LED Panel', 850, [['panel', 1]]);
     add('kit', 'Green Light LED Handheld', 650, [['gHand', 1]]);
-    add('kit', 'Red Light LED Handheld', 450, [['rHand', 1]]);
+    add('kit', 'Red Light LED Handheld', 450, [['rHand', 1]], { note: 'Out of every kit since 2026-11-25; still sold on its own.' });
     add('kit', 'Blue color therapy glasses', 30, [['glasses', 1]]);
     add('kit', 'Red color therapy glasses', 30, [['glasses', 1]]);
     add('kit', 'Essential oils', 30, [['oils', 1]]);
