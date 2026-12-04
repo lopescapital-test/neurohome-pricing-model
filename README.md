@@ -60,7 +60,7 @@ The Margin Book is published as a private claude.ai artifact (https://claude.ai/
 
 ## Sources and how current they are
 
-- **Prices:** `neurohome-app` `lib/pricing` (catalogue and registries), read 2026-11-17. When a price changes there, change it here.
+- **Prices:** `neurohome-app` `lib/pricing` (catalogue and registries), read 2026-12-04. When a price changes there, change it here.
 - **Costs:**
   - `neurohome-journey` Plans v5.0 (2026-08-20): PT $70/hr, physician $500/hr, labs, kit and supplements.
   - `neurohome-app` CLAUDE.md: green panel $318, green handheld $247, coach $40/hr.
